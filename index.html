@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gordon Bellamy · A Life in Data · 2011–2026</title>
+<meta name="description" content="A 15-year map of Gordon's worlds: work, joy, family, and the patterns between them.">
+<style>
+:root{
+  --bg:#070811;--bg2:#0d0f1c;--panel:#13162a;--line:#262b47;
+  --ink:#eef0fa;--mut:#9aa1c2;
+  --work:#49d6e9;--joy:#c06bff;--joy2:#ff5fa2;--family:#e9b949;--civic:#54d08a;--red:#ff5470;
+  --serif:"Hoefler Text","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:
+  radial-gradient(1200px 700px at 82% -8%,rgba(73,214,233,.12),transparent 60%),
+  radial-gradient(1000px 700px at 5% 8%,rgba(192,107,255,.12),transparent 58%),
+  radial-gradient(900px 800px at 50% 118%,rgba(233,185,73,.08),transparent 60%),var(--bg);
+  color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.k{font-family:var(--sans);letter-spacing:.26em;text-transform:uppercase;font-size:11.5px;margin-bottom:8px}
+.h{font-size:clamp(27px,4.6vw,42px);line-height:1.06;font-style:italic;font-weight:600;letter-spacing:-.01em;margin:.05em 0 .5em}
+.lede{color:var(--mut);font-size:18px;max-width:70ch}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:7px}
+
+/* hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;border-top:0;position:relative}
+.hero .eyebrow{font-family:var(--mono);letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--work)}
+.hero h1{font-size:clamp(46px,10vw,108px);line-height:.92;margin:.14em 0 .1em;font-weight:600;letter-spacing:-.03em}
+.hero h1 .g{font-style:italic;background:linear-gradient(110deg,var(--work),var(--joy),var(--family));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--sans);font-size:15px;letter-spacing:.04em;color:var(--mut);max-width:60ch;margin-top:18px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-family:var(--sans);font-size:12.5px;color:var(--mut)}
+.cue{margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--mut);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cue{animation:none}}
+
+/* thesis */
+.thesis blockquote{font-style:italic;font-size:clamp(22px,3.4vw,30px);line-height:1.35;border-left:3px solid var(--joy);padding-left:24px;margin:0;color:var(--ink);max-width:840px}
+
+/* timeline (15yr arc) */
+.tl{position:relative;margin-top:26px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--work),var(--civic),var(--family))}
+.era{position:relative;margin:0 0 22px}
+.era::before{content:"";position:absolute;left:-26px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--work)}
+.era.hinge::before{border-color:var(--joy2);box-shadow:0 0 0 5px rgba(255,95,162,.16);width:16px;height:16px;left:-27px}
+.era .yr{font-family:var(--mono);font-size:13px;color:var(--work);letter-spacing:.04em}
+.era.hinge .yr{color:var(--joy2)}
+.era h3{margin:.1em 0 .2em;font-size:21px}
+.era p{margin:0;font-family:var(--sans);font-size:14.5px;color:#c4c9e2;line-height:1.5;max-width:74ch}
+.era .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:5px;margin-left:8px}
+.t-hinge{background:rgba(255,95,162,.16);color:var(--joy2)}
+
+/* seasonal engine */
+.year{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:22px}
+.mo{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 8px;min-height:118px;position:relative}
+.mo .m{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.06em}
+.mo .e{font-family:var(--sans);font-size:11.5px;color:var(--ink);margin-top:7px;line-height:1.3}
+.mo.peak{border-color:var(--work);box-shadow:inset 0 0 24px -12px var(--work)}
+.mo.joy{border-color:var(--joy)}
+.mo.over{border-color:var(--red);box-shadow:0 0 30px -12px var(--red);background:linear-gradient(180deg,rgba(255,84,112,.12),var(--panel))}
+.mo.rec{border-color:var(--civic);background:linear-gradient(180deg,rgba(84,208,138,.1),var(--panel))}
+.mo .pill{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:4px}
+@media(max-width:760px){.year{grid-template-columns:repeat(3,1fr)}}
+.engine-note{margin-top:18px;background:linear-gradient(135deg,rgba(255,84,112,.1),transparent);border:1px solid rgba(255,84,112,.4);border-radius:12px;padding:16px 18px;font-family:var(--sans);font-size:14.5px}
+.engine-note b{color:var(--red)}
+
+/* alison timeline */
+.alison{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.show{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--joy);border-radius:10px;padding:12px 13px}
+.show .d{font-family:var(--mono);font-size:11px;color:var(--joy2)}
+.show .v{font-size:14.5px;margin-top:4px;line-height:1.25}
+.show .c{font-family:var(--sans);font-size:11.5px;color:var(--mut);margin-top:4px}
+
+/* clusters */
+.clusters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.cl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden}
+.cl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.cl.fam::before{background:var(--family)}.cl.ggp::before{background:var(--civic)}.cl.usc::before{background:var(--work)}.cl.ind::before{background:#7e88b0}.cl.rave::before{background:var(--joy)}.cl.fade::before{background:#4a4f6b}
+.cl h4{margin:0 0 .2em;font-size:18px}.cl .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cl p{margin:.4em 0 0;font-family:var(--sans);font-size:13.5px;color:#c4c9e2;line-height:1.45}
+.cl.fade{opacity:.72}
+@media(max-width:680px){.clusters{grid-template-columns:1fr}}
+
+/* migration */
+.migrate{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin-top:22px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stage .yr{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.stage h4{margin:.3em 0 .2em;font-size:18px}.stage p{font-family:var(--sans);font-size:12.5px;color:var(--mut);margin:0}
+.arrow{font-size:24px;color:var(--mut);text-align:center}
+@media(max-width:760px){.migrate{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+
+/* stat band */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 14px;text-align:center}
+.stat .n{font-size:34px;font-weight:600;font-style:italic;background:linear-gradient(120deg,var(--work),var(--joy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-family:var(--sans);font-size:11.5px;color:var(--mut);margin-top:4px;letter-spacing:.04em}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}}
+
+/* blindspots */
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.b{background:linear-gradient(135deg,rgba(255,255,255,.03),transparent);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.b .ic{font-size:22px}.b h4{margin:.2em 0 .3em;font-size:17px}.b p{font-family:var(--sans);font-size:13.5px;color:#c4c9e2;margin:0;line-height:1.5}
+@media(max-width:680px){.bs{grid-template-columns:1fr}}
+
+footer{padding:36px 0 70px;color:var(--mut);font-family:var(--sans);font-size:12px;border-top:1px solid var(--line)}
+.reveal{opacity:1;transform:none}body.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}body.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){body.js .reveal{opacity:1;transform:none}}
+::selection{background:var(--joy2);color:#140a12}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A LIFE IN DATA · 2011 – 2026</div>
+    <h1>Gordon <span class="g">Bellamy.</span></h1>
+    <div class="sub">Fifteen years of your calendar, email, and public record, read for the patterns you can't see from the inside. Four worlds, one throughline.</div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--work)"></span>Work</span>
+      <span><span class="dot" style="background:var(--joy)"></span>Joy / festivals</span>
+      <span><span class="dot" style="background:var(--family)"></span>Family</span>
+      <span><span class="dot" style="background:var(--civic)"></span>Civic / GGP</span>
+    </div>
+    <div class="cue">scroll ↓</div>
+  </div>
+</header>
+
+<section class="thesis reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--joy2)">The one pattern under everything</div>
+    <blockquote>Your work, your joy, and your family are not separate systems. They run on the same small set of people. The relationships are the architecture of all of it.</blockquote>
+    <p class="lede" style="margin-top:18px">Your show history is really a history of who you went with. Your org is staffed by your chosen family. And across the decade your calendar shifted from <i>company</i> names to <i>people</i> names. That braid is your superpower, and your only real concentration risk.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--work)">The 15-year arc</div>
+    <h2 class="h">From building games to building the door.</h2>
+    <div class="tl">
+      <div class="era"><div class="yr">1994–95 · the origin myth</div><h3>EA · Madden NFL</h3><p>Designer on Madden, "Rookie of the Year." You pushed Black players (Erik Williams &amp; Karl Wilson) onto the Madden '95 cover, later canonized in Netflix's <i>High Score</i>. "Redefining the default" starts here. (St. Paul's '88, Harvard.)</p></div>
+      <div class="era"><div class="yr">2002–2007</div><h3>AIAS, then MTV / Spike</h3><p>Executive Director of the Academy of Interactive Arts &amp; Sciences (2002–04), then MTV Networks consultant on the Spike Video Game Awards &amp; GameTrailers TV (2004–07). The bridge between games and mainstream culture.</p></div>
+      <div class="era"><div class="yr">2010–2012</div><h3>IGDA Executive Director</h3><p>Running the International Game Developers Association full-time, weekly staff and finance calls, the Membership Committee, BD with Unity, Riot, Blizzard, Harmonix. The advocacy spine of your whole career is set in this seat.</p></div>
+      <div class="era"><div class="yr">2012</div><h3>Tencent · BD &amp; industry relations</h3><p>The handover is in the calendar to the day: a July 2012 Tencent orientation, "CHINA PLANE," a Chinese visa, a Shenzhen trip. The global-connector years begin, and you kept serving IGDA's board even as you onboarded.</p></div>
+      <div class="era"><div class="yr">2013–2015 · the seed</div><h3>Connector, married, and USC begins</h3><p>You become an independent BD / warm-intro broker (Disney Labs, Korea trade, GaymerX/MidBoss, the LGBTQ+-games seed). You marry <b>Joe Heally on May 3, 2014</b>. WeHo dodgeball is your social engine, and in <b>2015 USC begins</b> ("Inside the Trojan Studio" with Sam Roberts). Eric Francksen first appears in your calendar here, in 2015.</p></div>
+      <div class="era"><div class="yr">2016</div><h3>The festival era begins <span class="tag t-hinge">EDC Vegas</span></h3><p>EDC Las Vegas, June 2016. The elevator with Drake from Winnipeg, with Mason. Year one of what becomes a decade of festivals. Day-job is dense VR / IP / studio advisory (WaveXR, Devolver, SkyBound, TinyBuild).</p></div>
+      <div class="era hinge"><div class="yr">2017 · HINGE</div><h3>Casual → regular</h3><p>The inflection. Club-going explodes, Exchange LA becomes home base, the Alison Wonderland dinner-then-show ritual with the core crew begins. A fan becomes a lifestyle.</p></div>
+      <div class="era"><div class="yr">2019</div><h3>GGP scales · festivals double</h3><p>Gay Gaming Professionals grows from syncs into a structured org with corporate pipelines. EDC becomes twice-yearly (Vegas + Orlando). Venues go national: Red Rocks, Brooklyn Mirage.</p></div>
+      <div class="era hinge"><div class="yr">2020 · THE HINGE</div><h3>COVID rewires every world at once <span class="tag t-hinge">Vanguard Award</span></h3><p>GGP pivots virtual and hardens into a programming <i>institution</i>. USC goes online. And your fandom braids into your career: at WaveVR you help <i>produce</i> Alison Wonderland and VR concerts. The constraint built your infrastructure. Games for Change honors you with the <b>Vanguard Award (2020)</b>.</p></div>
+      <div class="era"><div class="yr">2021–2023</div><h3>Institution + recognition</h3><p>Annual GGP Honors Ceremony launches. GGP sits in elite rooms (Goldman × Lightspeed CEO Summit). At USC you're deep in the academic machinery and the SCA Council on Diversity &amp; Inclusion.</p></div>
+      <div class="era"><div class="yr">2023–2026</div><h3>Professor &amp; door-builder</h3><p>Title hardens toward Professor of the Practice / Cinematic Ethics. You build the <b>Collegiate Games Challenge</b> ($90K, national). The connector who once brokered studio deals now brokers <i>students</i> into the industry. Same muscle, civic target.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--civic)">The self-regulating engine</div>
+    <h2 class="h">Your year has a shape. It protects itself, except in June.</h2>
+    <p class="lede">Your festivals deliberately land in the gaps between your work tentpoles. Your heaviest play recovers from your heaviest work. One month breaks the rule.</p>
+    <div class="year">
+      <div class="mo"><div class="m">JAN</div><div class="e">USC grad admissions</div></div>
+      <div class="mo peak"><div class="m">FEB</div><div class="pill" style="background:rgba(73,214,233,.16);color:var(--work)">work</div><div class="e">GDC ramp</div></div>
+      <div class="mo peak"><div class="m">MAR</div><div class="pill" style="background:rgba(73,214,233,.16);color:var(--work)">peak</div><div class="e">GDC · GGP party · the tentpole</div></div>
+      <div class="mo"><div class="m">APR</div><div class="e">USC theses · CGC rounds</div></div>
+      <div class="mo joy"><div class="m">MAY</div><div class="pill" style="background:rgba(192,107,255,.18);color:var(--joy)">joy</div><div class="e">EDC Vegas · since 2016</div></div>
+      <div class="mo over"><div class="m">JUN</div><div class="pill" style="background:rgba(255,84,112,.2);color:var(--red)">overload</div><div class="e">PRIDE · all 4 worlds stack</div></div>
+      <div class="mo rec"><div class="m">JUL</div><div class="pill" style="background:rgba(84,208,138,.18);color:var(--civic)">recover</div><div class="e">Shambhala · the release valve</div></div>
+      <div class="mo"><div class="m">AUG</div><div class="e">CGC awards · HARD Summer</div></div>
+      <div class="mo"><div class="m">SEP</div><div class="e">USC fall · PAX</div></div>
+      <div class="mo civic"><div class="m">OCT</div><div class="e">GGP Honors (annual)</div></div>
+      <div class="mo joy"><div class="m">NOV</div><div class="pill" style="background:rgba(192,107,255,.18);color:var(--joy)">joy</div><div class="e">EDC Orlando · autumn bookend</div></div>
+      <div class="mo"><div class="m">DEC</div><div class="e">Wind-down · gatherings</div></div>
+    </div>
+    <div class="engine-note"><b>The one thing to protect:</b> June is the single month where all four worlds stack at once, professional Pride keynotes, GGP's biggest community output, USC Pride, and identity. It's your highest output and highest depletion, every year. Your July festivals aren't indulgence, they're the structural recovery valve. Guard June's edges; keep July sacred. (This is why your thinnest BRIEF axis is the Body.)</div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--joy2)">The throughline</div>
+    <h2 class="h">Alison Wonderland, ~14 times across the decade.</h2>
+    <p class="lede">One artist threads your entire adult festival life, and uniquely sits where your fandom and your career meet (you helped produce her VR shows). Now you're handing her down to Brennan.</p>
+    <div class="alison">
+      <div class="show"><div class="d">2017 · Oct</div><div class="v">The Novo, LA</div><div class="c">dinner-then-show w/ the core crew</div></div>
+      <div class="show"><div class="d">2017 · Aug</div><div class="v">Lollapalooza aftershow</div><div class="c">Chicago</div></div>
+      <div class="show"><div class="d">2019 · Sep</div><div class="v">Red Rocks</div><div class="c">Colorado · bucket-list</div></div>
+      <div class="show"><div class="d">2020</div><div class="v">JACKBOX (virtual)</div><div class="c">+ you produced her VR shows</div></div>
+      <div class="show"><div class="d">2022 · Oct</div><div class="v">Temple of Wonderland</div><div class="c">Denver</div></div>
+      <div class="show"><div class="d">2023 · Jun</div><div class="v">San Diego</div><div class="c">w/ John Hentrich</div></div>
+      <div class="show"><div class="d">2024 · Sep</div><div class="v">Under the K Bridge</div><div class="c">Brooklyn · B&amp;L w/ Madeon</div></div>
+      <div class="show"><div class="d">2024 · Dec 31</div><div class="v">Exchange LA</div><div class="c">NYE</div></div>
+      <div class="show"><div class="d">2025 · Oct</div><div class="v">WONDERRAVE LA</div><div class="c">w/ Mason, Will, Michael</div></div>
+      <div class="show"><div class="d">2026 · Feb</div><div class="v">SOMA, San Diego</div><div class="c">Ghost World tour</div></div>
+      <div class="show"><div class="d">2026 · May</div><div class="v">EDC Vegas · VIP</div><div class="c">the 10-year, w/ Drake</div></div>
+      <div class="show"><div class="d">2026 · Oct 24</div><div class="v">Intuit Dome</div><div class="c">Pokémon Rave · w/ Brennan</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--family)">The constellation</div>
+    <h2 class="h">Your people, by cluster.</h2>
+    <div class="clusters">
+      <div class="cl fam"><div class="lbl">Chosen family · joy core</div><h4>The keel</h4><p>Joe Heally (husband, married 2014, the spine), Mason Bailey (best friend, with you since before the festival era), Brennan James Murphy (son), Drake Dewar (the 2016 elevator stranger), Angela Roseboro. The people every milestone is tagged to.</p></div>
+      <div class="cl ggp"><div class="lbl">GGP · the institution</div><h4>The coalition</h4><p>Eric Francksen (now your right hand, organizes your pro life), Alex Rogers, Abbie, ggpcharity. Staffed substantially by chosen family. GGP @ GDC is your most stable ritual, every year since 2016.</p></div>
+      <div class="cl usc"><div class="lbl">USC · the academy</div><h4>Continuity</h4><p>Tracy Fullerton, Gini Benson (runs the weekly faculty meeting), Sam Roberts, the CTIN teaching cadence. The newest center of gravity.</p></div>
+      <div class="cl ind"><div class="lbl">Games industry · IGDA / G4C</div><h4>The elders</h4><p>Meggan Scavio, Susanna Pollack (a 7-year tie that survived an email change), Lucien Parsons, Jakin. Your field-statesman cluster.</p></div>
+      <div class="cl rave"><div class="lbl">Wizards · Dragon House</div><h4>Net-new (2024→)</h4><p>Bec Godsey (your D&amp;D DM), Megan Marx, John Hight, routed through Eric's Dragon House. Didn't exist before 2024.</p></div>
+      <div class="cl fade"><div class="lbl">Faded · worth reconnecting</div><h4>Gone quiet</h4><p>The IGDA-era inner circle (Ryan Arndt, Tom Buscaglia, Kate Edwards), the WaveXR founders (Adam Arrigo, board colleague + movie buddy), Eric Michaud (gave you a lifetime-achievement moment in 2018, then vanished), the esports-client roster. Lapsed when the shared institution ended.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--work)">The migration</div>
+    <h2 class="h">Who you became.</h2>
+    <div class="migrate">
+      <div class="stage"><div class="yr">2011–2018</div><h4>Industry-broker</h4><p>Access, deals, board seats. Calendar full of company names.</p></div>
+      <div class="arrow">→</div>
+      <div class="stage"><div class="yr">2019–2022</div><h4>Coalition-builder</h4><p>GGP becomes an institution. People over transactions.</p></div>
+      <div class="arrow">→</div>
+      <div class="stage"><div class="yr">2023–2026</div><h4>Professor · door-builder</h4><p>USC + CGC + Scholars. Building the door for others.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--family)">The anchors</div>
+    <h2 class="h">What never moved.</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">15</div><div class="l">years in the data (2011–2026)</div></div>
+      <div class="stat"><div class="n">~14</div><div class="l">Alison Wonderland shows</div></div>
+      <div class="stat"><div class="n">11</div><div class="l">EDC editions, Vegas + Orlando</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">unbroken decade rituals: GGP@GDC + EDC Vegas</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="k" style="color:var(--red)">The blind spots</div>
+    <h2 class="h">What the data says to watch.</h2>
+    <div class="bs">
+      <div class="b"><div class="ic">🔥</div><h4>June overload → July recovery</h4><p>Treat June as protect-the-perimeter and July recovery as non-negotiable. It's the one structural depletion window in your year.</p></div>
+      <div class="b"><div class="ic">🤝</div><h4>Eric is load-bearing</h4><p>He's the highest-connectivity node in your recent life. Recognize it, protect it, distribute the load before it's a single point of failure.</p></div>
+      <div class="b"><div class="ic">📞</div><h4>Three ties gone quiet</h4><p>Eric Michaud, the WaveXR founders, Tracy Fullerton (at the routine level). Worth a deliberate reconnect, exactly what your cadence tracker is for.</p></div>
+      <div class="b"><div class="ic">🔊</div><h4>The joy thread under-indexes</h4><p>Your EDM life shows up as tickets, not invites, so any calendar read undervalues it. It's actually the connective tissue of your family. Never deprioritize it for low visibility.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">A Life in Data · spanning EA Madden to USC · Built by Darby from Gordon's calendar, email, and public record (2011–2026 mined; career context to 1994). Patterns synthesized across four analysts; key facts confirmed with Gordon.</div></footer>
+
+<script>
+document.body.classList.add('js');
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}
+  else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
